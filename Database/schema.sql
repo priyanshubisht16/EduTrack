@@ -37,3 +37,15 @@ CREATE TABLE assignments (
   status ENUM('Pending', 'Completed') DEFAULT 'Pending',
   FOREIGN KEY (subject_id) REFERENCES subjects(subject_id) ON DELETE CASCADE
 );
+
+USE edutrack_db;
+CREATE TABLE IF NOT EXISTS study_sessions (
+  session_id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  topic VARCHAR(150) NOT NULL,
+  subject_name VARCHAR(100) NOT NULL,
+  session_date DATE NOT NULL,
+  duration_mins INT NOT NULL DEFAULT 60,
+  status ENUM('Upcoming', 'Completed') DEFAULT 'Upcoming',
+  FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);

@@ -376,3 +376,42 @@ body {
 .undo-btn {
   background: #64748b;
 }
+/* Fix sidebar layout for Study Planner & Analytics */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-layout .sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-layout .sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  flex: 1;
+}
+
+.dashboard-layout .sidebar nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.dashboard-layout .sidebar nav a:hover,
+.dashboard-layout .sidebar nav a.active {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.dashboard-layout .main-content {
+  flex: 1;
+  padding: 32px;
+}

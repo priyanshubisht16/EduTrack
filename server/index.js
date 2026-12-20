@@ -200,6 +200,71 @@ app.delete("/api/assignments/:assignmentId", (req, res) => {
   });
 });
 
+// ==========================================
+// 4. STUDY PLANNER ROUTES (LEVEL 2)
+// ==========================================
+
+// Get all study sessions for a user
+app.get("/api/study-sessions/:userId", (req, res) => {
+  const sql = `
+    SELECT 
+      session_id AS id,
+      topic,
+      subject_name AS subject,
+      DATE_FORMAT(session_date, '%Y-%m-%d') AS session_date,
+      duration_mins,
+      status
+    FROM study_sessions
+    WHERE user_id = ?
+    ORDER BY session_date ASC, session_id DESC
+  `;
+  db.query(sql, [req.params.userId], (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(results);
+  });
+});
+
+// Add a new study session
+app.post("/api/study-sessions", (req, res) => {
+  const { user_id, topic, subject_name, session_date, duration_mins } = req.body;
+  const sql = `
+    INSERT INTO study_sessions (user_id, topic, subject_name, session_date, duration_mins, status)
+    VALUES (?, ?, ?, ?, ?, 'Upcoming')
+  `;
+  db.query(sql, [user_id, topic, subject_name, session_date, duration_mins || 60], (err, result) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({
+      id: result.insertId,
+      topic,
+      subject: subject_name,
+      session_date,
+      duration_mins: duration_mins || 60,
+      status: "Upcoming"
+    });
+  });
+});
+
+// Toggle session status (Upcoming <-> Completed)
+app.patch("/api/study-sessions/:sessionId", (req, res) => {
+  const { status } = req.body;
+  db.query(
+    "UPDATE study_sessions SET status = ? WHERE session_id = ?",
+    [status, req.params.sessionId],
+    (err) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ message: "Study session updated" });
+    }
+  );
+});
+
+// Delete a study session
+app.delete("/api/study-sessions/:sessionId", (req, res) => {
+  db.query("DELETE FROM study_sessions WHERE session_id = ?", [req.params.sessionId], (err) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: "Study session deleted" });
+  });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
