@@ -1,6 +1,7 @@
 const express = require("express");
 const mysql = require("mysql2");
 const cors = require("cors");
+const bcrypt = require("bcryptjs");
 require("dotenv").config();
 
 const app = express();
@@ -31,17 +32,46 @@ app.get("/", (req, res) => {
 // ==========================================
 // 1. LOGIN / AUTO-REGISTER USER
 // ==========================================
-app.post("/api/login", (req, res) => {
+app.post("/api/login", async (req, res) => {
   const { name, email, password } = req.body;
   if (!email) return res.status(400).json({ error: "Email is required" });
 
-  db.query("SELECT * FROM users WHERE email = ?", [email], (err, results) => {
+  const plainPassword = password || "demo123";
+
+  db.query("SELECT * FROM users WHERE email = ?", [email], async (err, results) => {
     if (err) return res.status(500).json({ error: err.message });
 
+    // Existing user -> verify password
     if (results.length > 0) {
-      // User already exists -> return their record
       const user = results[0];
+      const isHashed = user.password_hash && user.password_hash.startsWith("$2");
+      const isMatch = isHashed
+        ? await bcrypt.compare(plainPassword, user.password_hash)
+        : plainPassword === user.password_hash;
+
+      if (!isMatch) {
+        return res.status(401).json({ error: "Invalid email or password" });
+      }
+
+      // Auto-upgrade old plain-text passwords to hashed ones
+      if (!isHashed) {
+        const newHash = await bcrypt.hash(plainPassword, 10);
+        db.query("UPDATE users SET password_hash = ? WHERE user_id = ?", [newHash, user.user_id]);
+      }
+
       return res.json({ user_id: user.user_id, name: user.name, email: user.email });
+    }
+
+    // New user -> hash password and insert into MySQL
+    try {
+      const hashedPassword = await bcrypt.hash(plainPassword, 10);
+      const insertSql = "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)";
+      db.query(insertSql, [name || "Student", email, hashedPassword], (insertErr, result) => {
+        if (insertErr) return res.status(500).json({ error: insertErr.message });
+        res.json({ user_id: result.insertId, name: name || "Student", email });
+      });
+    } catch (hashErr) {
+      res.status(500).json({ error: "Error securing password" });
     }
 
     // New user -> insert into MySQL
