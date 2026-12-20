@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack - Assignments</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <h2>EduTrack</h2>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="attendance.html">Attendance Tracker</a></li>
+          <li><a href="assignments.html" class="active">Assignments</a></li>
+          <li><a href="#">Study Planner</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1>Assignment Manager</h1>
+          <p>Track submission deadlines, priorities, and overdue tasks.</p>
+        </div>
+      </div>
+
+      <!-- Add Assignment Form -->
+      <section class="panel" style="margin-bottom: 24px;">
+        <h3>Add New Assignment</h3>
+        <form id="addAssignmentForm" class="assignment-form">
+          <input type="text" id="assignTitle" placeholder="Assignment Title (e.g. Binary Tree Lab)" required />
+          <input type="text" id="assignSubject" placeholder="Subject (e.g. DSA)" required />
+          <input type="date" id="assignDeadline" required />
+          <select id="assignPriority">
+            <option value="High">High Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <button type="submit" class="btn" style="width: auto; padding: 10px 20px;">+ Add</button>
+        </form>
+      </section>
+
+      <!-- Filter Bar & List -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Your Assignments</h3>
+          <select id="filterStatus" class="filter-select">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div id="assignmentsList">
+          <!-- Rendered by assignments.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/assignments.js"></script>
+</body>
+</html>

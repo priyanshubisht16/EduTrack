@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack - Attendance Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <h2>EduTrack</h2>
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="attendance.html" class="active">Attendance Tracker</a></li>
+          <li><a href="assignments.html">Assignments</a></li>
+          <li><a href="#">Study Planner</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1>Attendance Tracker</h1>
+          <p>Track lectures and calculate how many classes you need for 75%.</p>
+        </div>
+      </div>
+
+      <!-- Add Subject Form -->
+      <section class="panel" style="margin-bottom: 24px;">
+        <h3>Add New Subject</h3>
+        <form id="addSubjectForm" class="inline-form">
+          <input type="text" id="subjectName" placeholder="e.g. Data Structures (DSA)" required />
+          <button type="submit" class="btn" style="width: auto; padding: 10px 20px;">+ Add Subject</button>
+        </form>
+      </section>
+
+      <!-- Subject Cards Grid -->
+      <section id="subjectsList" class="stats-grid">
+        <!-- Subjects will be rendered here by attendance.js -->
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

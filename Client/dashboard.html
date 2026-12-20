@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <h2>EduTrack</h2>
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="attendance.html">Attendance Tracker</a></li>
+          <li><a href="assignments.html">Assignments</a></li>
+          <li><a href="#">Study Planner</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 id="welcomeText">Good morning!</h1>
+          <p>Here is your academic overview for today.</p>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>OVERALL ATTENDANCE</span>
+          <h3 id="statAttendance">82%</h3>
+        </div>
+        <div class="stat-card">
+          <span>PENDING ASSIGNMENTS</span>
+          <h3 id="statPending">3</h3>
+        </div>
+        <div class="stat-card">
+          <span>WEEKLY STUDY TIME</span>
+          <h3 id="statHours">18.5h</h3>
+        </div>
+        <div class="stat-card">
+          <span>COMPLETED TASKS</span>
+          <h3 id="statCompleted">12</h3>
+        </div>
+      </section>
+
+      <!-- Today's Schedule -->
+      <section class="panel">
+        <h3>Today's Study Schedule</h3>
+        <div class="task-item">
+          <div>
+            <strong>DSA Practice — Binary Trees</strong>
+            <p style="font-size: 13px; color: #64748b;">9:00 AM – 10:00 AM</p>
+          </div>
+          <span class="badge done">Completed</span>
+        </div>
+        <div class="task-item">
+          <div>
+            <strong>DBMS Revision — SQL Joins</strong>
+            <p style="font-size: 13px; color: #64748b;">5:00 PM – 6:00 PM</p>
+          </div>
+          <span class="badge pending">Upcoming</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
